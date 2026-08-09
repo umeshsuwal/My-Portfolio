@@ -1,0 +1,92 @@
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="row g-4">
+    <div class="col-lg-8 reveal">
+        <div class="bento-card bento-tint h-100 d-flex flex-column justify-content-center">
+            <span class="badge-pill"><span class="dot"></span> Available for new opportunities</span>
+            <h1 class="display-5 mt-3 mb-0">Hello, I am<br /><span class="text-accent">Umesh Suwal</span><br />I build things for the web.</h1>
+            <p class="text-muted mt-3" style="max-width: 520px;">
+                I am a passionate web developer focused on creating intuitive, high-performance,
+                and visually striking digital experiences from Nepal.
+            </p>
+            <div class="mt-4">
+                <a class="btn btn-accent" href="~/files/resume.pdf">View Resume <i class="bi bi-download ms-1"></i></a>
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-4 reveal delay-1">
+        <div class="bento-card bento-photo h-100">
+            <img src="~/img/profile.jpg" alt="Umesh Suwal"
+                 onerror="this.onerror=null;this.src='https://placehold.co/500x600/dce6fc/2554ea?text=Your+Photo';" />
+            <span class="photo-tag"><i class="bi bi-geo-alt"></i> Bhaktapur, Nepal</span>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-4 reveal">
+        @if (Model.FeaturedProject != null)
+        {
+            <a asp-controller="Projects" asp-action="Details" asp-route-id="@Model.FeaturedProject.Id" class="text-decoration-none d-block h-100">
+                <div class="bento-card bento-project h-100">
+                    <img src="~/@Model.FeaturedProject.ImageUrl.TrimStart('/')" alt="@Model.FeaturedProject.Title"
+                         style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"
+                         onerror="this.onerror=null;this.src='https://placehold.co/500x400/6b3fa0/ffffff?text=@Model.FeaturedProject.Title';" />
+                    <div class="project-overlay">
+                        <h5>Featured Project</h5>
+                        <p>@Model.FeaturedProject.Title</p>
+                        <span class="btn btn-light btn-sm rounded-xl">View Project <i class="bi bi-arrow-up-right"></i></span>
+                    </div>
+                </div>
+            </a>
+        }
+    </div>
+    <div class="col-lg-8 reveal delay-1">
+        <div class="bento-card h-100 p-4">
+            <h4 class="mb-1">Explore my stack</h4>
+            <p class="text-muted">Check out the tools I use daily</p>
+            <div class="stack-grid mt-3">
+                <span class="stack-icon" title="C"><img src="~/img/icons/c.png" alt="C" /></span>
+                <span class="stack-icon" title="C++"><img src="~/img/icons/cpp.png" alt="c++" /></span>
+                <span class="stack-icon" title="C#"><img src="~/img/icons/cs.png" alt="C#" /></span>
+                <span class="stack-icon" title="React"><img src="~/img/icons/react.png" alt="React JS" /></span>
+                <span class="stack-icon" title="Tailwind"><img src="~/img/icons/tailwind.png" alt="Tailwind CSS" /></span>
+                <span class="stack-icon" title="MongoDB"><img src="~/img/icons/mongo.png" alt="MongoDB" /></span>
+                <span class="stack-icon" title="Framer Motion"><img src="~/img/icons/framer.png" alt="Framer Motion" /></span>
+                <span class="stack-icon" title="Python"><img src="~/img/icons/py.png" alt="Python" /></span>
+                <span class="stack-icon" title="Git"><img src="~/img/icons/git.png" alt="Git" /></span>
+                <span class="stack-icon" title="GitHub"><img src="~/img/icons/github.png" alt="GitHub" /></span>
+                <span class="stack-icon" title="GitLab"><img src="~/img/icons/gitlab.png" alt="GitLab" /></span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mt-1 mb-4">
+    <div class="col-md-4 reveal">
+        <div class="bento-card social-card h-100 p-4">
+            <span class="social-icon instagram"><i class="bi bi-instagram"></i></span>
+            <h6 class="mt-3 mb-0">Instagram</h6>
+            <p class="text-muted small">@@umesh_suwal</p>
+            <a href="https://www.instagram.com/umesh_suwal/" class="btn btn-outline-accent btn-sm rounded-pill w-100">Follow</a>
+        </div>
+    </div>
+    <div class="col-md-4 reveal delay-1">
+        <div class="bento-card social-card h-100 p-4">
+            <span class="social-icon twitter"><i class="bi bi-twitter-x"></i></span>
+            <h6 class="mt-3 mb-0">X / Twitter</h6>
+            <p class="text-muted small">@@umeshsuwal_</p>
+            <a href="https://x.com/umeshsuwal_" class="btn btn-outline-accent btn-sm rounded-pill w-100">Follow</a>
+        </div>
+    </div>
+    <div class="col-md-4 reveal delay-2">
+        <div class="bento-card social-card h-100 p-4">
+            <span class="social-icon linkedin"><i class="bi bi-linkedin"></i></span>
+            <h6 class="mt-3 mb-0">LinkedIn</h6>
+            <p class="text-muted small">@@umesh-suwal</p>
+            <a href="https://linkedin.com/in/umesh-suwal/" class="btn btn-outline-accent btn-sm rounded-pill w-100">Connect</a>
+        </div>
+    </div>
+</div>

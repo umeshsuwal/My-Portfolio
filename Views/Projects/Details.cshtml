@@ -1,0 +1,46 @@
+@model ProjectModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="bento-card p-4 p-md-5 reveal">
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="row g-4 mb-3">
+                <div class="col-6">
+                    <p class="detail-label">Frameworks</p>
+                    <p class="detail-value">@Model.Frameworks</p>
+                </div>
+                <div class="col-6">
+                    <p class="detail-label">Tech</p>
+                    <p class="detail-value">@Model.Tech</p>
+                </div>
+            </div>
+            <div class="mb-4">
+                <p class="detail-label">Project Type</p>
+                <p class="detail-value">@Model.ProjectType</p>
+            </div>
+
+            <h2 class="mt-2">@Model.Title</h2>
+            <p class="text-muted">@Model.Description</p>
+
+            <div class="d-flex gap-2 mt-3">
+                @if (!string.IsNullOrEmpty(Model.WebsiteUrl))
+                {
+                    <a class="btn btn-dark rounded-xl" href="@Model.WebsiteUrl" target="_blank">Visit Website</a>
+                }
+                @if (!string.IsNullOrEmpty(Model.RepoUrl))
+                {
+                    <a class="btn btn-outline-accent rounded-xl" href="@Model.RepoUrl" target="_blank">View Code</a>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="project-thumb h-100">
+                <img src="~/@Model.ImageUrl.TrimStart('/')" alt="@Model.Title"
+                     onerror="this.onerror=null;this.src='https://placehold.co/500x400/e9ecf5/2554ea?text=@Model.Title';" />
+            </div>
+        </div>
+    </div>
+</div>

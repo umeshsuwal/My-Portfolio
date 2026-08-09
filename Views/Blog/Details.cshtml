@@ -1,0 +1,28 @@
+@model BlogPostModel
+@{
+    ViewData["Title"] = Model.Title;
+    int words = Model.Content.Split(' ', StringSplitOptions.RemoveEmptyEntries).Length;
+    int minutes = Math.Max(1, words / 200);
+}
+
+<div style="max-width: 700px; margin: 0 auto;" class="reveal">
+
+    <p class="medium-meta text-center">@Model.PublishedOn.ToString("MMMM d, yyyy") &middot; @minutes min read</p>
+    <h1 class="medium-article-title">@Model.Title</h1>
+
+    <div class="d-flex flex-wrap gap-2 justify-content-center mb-4">
+        @foreach (var tag in Model.Tags)
+        {
+            <span class="tag-pill">@tag</span>
+        }
+    </div>
+
+    <div class="medium-cover mb-4">
+        <img src="~/@Model.ImageUrl.TrimStart('/')" alt="@Model.Title"
+             onerror="this.onerror=null;this.src='https://placehold.co/800x420/e9ecf5/2554ea?text=@Model.Title';" />
+    </div>
+
+    <div class="medium-article-body">
+        @Html.Raw(Model.Content)
+    </div>
+</div>

@@ -1,0 +1,50 @@
+@{
+    ViewData["Title"] = "About";
+}
+
+<div class="bento-card p-4 p-md-5 text-center reveal" style="max-width: 640px; margin: 0 auto;">
+    <img src="~/img/Umesh3.jpg" alt="Umesh Suwal" class="profile-avatar mb-3"
+         onerror="this.onerror=null;this.src='https://placehold.co/160x160/dce6fc/2554ea?text=You';" />
+    <h2 class="mb-1">Umesh Suwal</h2>
+    <p class="text-muted mb-3">Student</p>
+    <p class="text-muted">
+        I am a passionate Computer Science student exploring the world of web design and
+        development. I enjoy experimenting with various frameworks and tech stacks to build
+        modern, responsive, and user-friendly web applications. Constantly learning and
+        refining my skills, I aim to create intuitive digital experiences while staying
+        up-to-date with the latest technologies.
+    </p>
+    <div class="d-flex justify-content-center gap-2 mt-3">
+        <a class="btn btn-dark rounded-xl" href="~/files/resume.pdf" target="_blank">Download Resume</a>
+        <a class="btn btn-outline-accent rounded-xl" asp-controller="Contact" asp-action="Index">Contact Me</a>
+    </div>
+</div>
+
+<div class="bento-card p-4 p-md-5 mt-4 reveal delay-1">
+    <h3 class="mb-4">Education</h3>
+
+    <div class="edu-item">
+        <h5 class="mb-0">Bhaktapur Multiple Campus</h5>
+        <p class="text-muted small mb-2">Bachelor of Science in Computer Science and Information Technology</p>
+        <p class="mb-0">
+            I am currently pursuing a B.Sc. in Computer Science and Information Technology
+            (B.Sc.CSIT) degree, from Bhaktapur Multiple Campus, located in Dudhpati, Bhaktapur, Nepal.
+        </p>
+    </div>
+
+    <div class="edu-item">
+        <h5 class="mb-0">Bagiswori Secondary School</h5>
+        <p class="text-muted small mb-2">National Examination Board</p>
+        <p class="mb-0">
+            I completed my class 12 high school education at Bagiswori Secondary School, where I studied Science.
+        </p>
+    </div>
+
+    <div class="edu-item">
+        <h5 class="mb-0">Bagiswori Secondary School</h5>
+        <p class="text-muted small mb-2">Secondary Education Examination</p>
+        <p class="mb-0">
+            I completed my class 10 education at Bagiswori Secondary School, located in your Bhaktapur.
+        </p>
+    </div>
+</div>
